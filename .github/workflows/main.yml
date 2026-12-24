@@ -1,7 +1,5 @@
 name: Build APK
-on:
-  push:
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,11 +12,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - name: Build
-        run: |
-          unzip -q NaamJap.zip
-          cd NaamJap
-          gradle assembleDebug
+      - run: |
+          unzip -q NaamJap-v3.zip
+          for f in *.mp3; do
+            [ -e "$f" ] || continue
+            rm -f NaamJap/app/src/main/res/raw/"${f%.mp3}".*
+            cp "$f" NaamJap/app/src/main/res/raw/
+          done
+          cd NaamJap && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: NaamJapCounter
