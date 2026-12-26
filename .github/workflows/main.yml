@@ -13,7 +13,7 @@ jobs:
         with:
           gradle-version: '8.13'
       - run: |
-          unzip -q NaamJap-v4.zip
+          unzip -q NaamJap-v5.zip
           for f in *.mp3; do
             [ -e "$f" ] || continue
             rm -f NaamJap/app/src/main/res/raw/"${f%.mp3}".*
